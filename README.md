@@ -154,3 +154,7 @@ The current codebase includes:
 - Batch runner
 - Readiness checker
 - Documentation and tests
+
+
+## Independent Claude synthetic evidence demo
+This optional extension is separate from the original deterministic research pipeline and is not a VUMC research result. It uses only hard-coded invented facts; it cannot load patient records or MIMIC data. Claude requests lookup tools, receives tool results and submits exact claims. A deterministic verifier rejects unsupported or contradictory claims and escalates incomplete submissions or API failures. It is not a clinical reasoning system or medical advice. Install `pip install -r requirements-claude.txt`, export `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL`, then run `python -m safeprobemd.claude_demo --live` (paid API calls). Offline tests: `python -m pytest tests/test_claude_demo.py`. Live behavior is not yet measured.
